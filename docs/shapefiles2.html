@@ -73,15 +73,16 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script src="site_libs/htmlwidgets-1.6.2/htmlwidgets.js"></script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
 <link href="site_libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
-<script src="site_libs/datatables-binding-0.30/datatables.js"></script>
+<script src="site_libs/datatables-binding-0.34.0/datatables.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
-<link href="site_libs/dt-core-1.13.4/css/jquery.dataTables.min.css" rel="stylesheet">
-<link href="site_libs/dt-core-1.13.4/css/jquery.dataTables.extra.css" rel="stylesheet">
-<script src="site_libs/dt-core-1.13.4/js/jquery.dataTables.min.js"></script>
-<link href="site_libs/crosstalk-1.2.0/css/crosstalk.min.css" rel="stylesheet">
-<script src="site_libs/crosstalk-1.2.0/js/crosstalk.min.js"></script>
+<link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="site_libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="site_libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
 
 
 <link rel="stylesheet" href="mapping.css">
@@ -94,6 +95,12 @@ ul.task-list li input[type="checkbox"] {
 <meta name="citation_title" content="[[9]{.chapter-number}&nbsp; [Shapefiles on This Site]{.chapter-title}]{#sec-shapefiles2 .quarto-section-identifier}">
 <meta name="citation_fulltext_html_url" content="https://agrogan1.github.io/mapping/shapefiles2.html">
 <meta name="citation_language" content="en">
+<meta name="citation_reference" content="citation_title=The equal earth map projection;,citation_author=Bojan Šavrič;,citation_author=Tom Patterson;,citation_author=Bernhard Jenny;,citation_publication_date=2019-03;,citation_cover_date=2019-03;,citation_year=2019;,citation_fulltext_html_url=https://doi.org/10.1080/13658816.2018.1504949;,citation_doi=10.1080/13658816.2018.1504949;,citation_issn=1365-8816;,citation_volume=33;,citation_journal_title=International Journal of Geographical Information Science;,citation_publisher=Taylor &amp;amp;amp; Francis;">
+<meta name="citation_reference" content="citation_title=ggplot2: Elegant graphics for data analysis;,citation_author=Hadley Wickham;,citation_publication_date=2016;,citation_cover_date=2016;,citation_year=2016;,citation_fulltext_html_url=https://ggplot2.tidyverse.org;,citation_isbn=978-3-319-24277-4;">
+<meta name="citation_reference" content="citation_title=Spatial Data Science: With applications in R;,citation_author=Edzer Pebesma;,citation_author=Roger Bivand;,citation_publication_date=2023;,citation_cover_date=2023;,citation_year=2023;,citation_fulltext_html_url=https://r-spatial.org/book/;,citation_doi=10.1201/9780429459016;">
+<meta name="citation_reference" content="citation_title=Simple Features for R: Standardized Support for Spatial Vector Data;,citation_author=Edzer Pebesma;,citation_publication_date=2018;,citation_cover_date=2018;,citation_year=2018;,citation_fulltext_html_url=https://doi.org/10.32614/RJ-2018-009;,citation_issue=1;,citation_doi=10.32614/RJ-2018-009;,citation_volume=10;,citation_journal_title=The R Journal;">
+<meta name="citation_reference" content="citation_title=Rnaturalearth: World map data from natural earth;,citation_author=Philippe Massicotte;,citation_author=Andy South;,citation_publication_date=2026;,citation_cover_date=2026;,citation_year=2026;,citation_fulltext_html_url=https://CRAN.R-project.org/package=rnaturalearth;,citation_doi=10.32614/CRAN.package.rnaturalearth;">
+<meta name="citation_reference" content="citation_title=R: A language and environment for statistical computing;,citation_author=R Core Team;,citation_publication_date=2026;,citation_cover_date=2026;,citation_year=2026;,citation_fulltext_html_url=https://www.R-project.org/;,citation_doi=10.32614/R.manuals;">
 </head>
 
 <body class="nav-sidebar floating quarto-light">
@@ -336,6 +343,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -369,8 +382,8 @@ ul.task-list li input[type="checkbox"] {
 <p>For user convenience, these shapefiles are available on this site.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="datatables html-widget html-fill-item-overflow-hidden html-fill-item" id="htmlwidget-03ae8925845cfc3a946b" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-03ae8925845cfc3a946b">{"x":{"filter":"none","vertical":false,"data":[["1","2","3","4","5","6","7","8","9"],["<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/a2trees.zip>a2trees.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/AA_Building_Footprints.zip>AA_Building_Footprints.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/AA_City_Boundary.zip>AA_City_Boundary.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/AA_Parks.zip>AA_Parks.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/AA_University.zip>AA_University.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/Roads.zip>Roads.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/STATES cb_2016_us_state_500k.zip>STATES cb_2016_us_state_500k.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/watersheds.zip>watersheds.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/wrld_simpl.zip>wrld_simpl.zip<\/a>"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>shapefile<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"orderable":false,"targets":0}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-595d7b66e3f3ea0e177d" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-595d7b66e3f3ea0e177d">{"x":{"filter":"none","vertical":false,"data":[["1","2","3","4","5","6","7","8","9"],["<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/a2trees.zip>a2trees.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/AA_Building_Footprints.zip>AA_Building_Footprints.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/AA_City_Boundary.zip>AA_City_Boundary.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/AA_Parks.zip>AA_Parks.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/AA_University.zip>AA_University.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/Roads.zip>Roads.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/STATES cb_2016_us_state_500k.zip>STATES cb_2016_us_state_500k.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/watersheds.zip>watersheds.zip<\/a>","<a href =https://github.com/agrogan1/mapping/raw/main/shapefiles/wrld_simpl.zip>wrld_simpl.zip<\/a>"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th> <\/th>\n      <th>shapefile<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"orderable":false,"targets":0},{"name":" ","targets":0},{"name":"shapefile","targets":1}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 

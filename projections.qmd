@@ -149,7 +149,7 @@ mymap + coord_sf(crs="+proj=moll")
 
 ::: {.callout-tip}
 ## Key Idea
-The *Equal Earth* projection is another approach to an *equal area* projection.
+The *Equal Earth* projection [@Savric2019] is another approach to an *equal area* projection.
 :::
 
 ```{r}

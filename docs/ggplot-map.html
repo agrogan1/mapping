@@ -58,7 +58,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -129,6 +149,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="citation_title" content="[[14]{.chapter-number}&nbsp; [Making Maps with `ggplot`]{.chapter-title}]{#sec-ggplot-map .quarto-section-identifier}">
 <meta name="citation_fulltext_html_url" content="https://agrogan1.github.io/mapping/ggplot-map.html">
 <meta name="citation_language" content="en">
+<meta name="citation_reference" content="citation_title=The equal earth map projection;,citation_author=Bojan Šavrič;,citation_author=Tom Patterson;,citation_author=Bernhard Jenny;,citation_publication_date=2019-03;,citation_cover_date=2019-03;,citation_year=2019;,citation_fulltext_html_url=https://doi.org/10.1080/13658816.2018.1504949;,citation_doi=10.1080/13658816.2018.1504949;,citation_issn=1365-8816;,citation_volume=33;,citation_journal_title=International Journal of Geographical Information Science;,citation_publisher=Taylor &amp;amp;amp; Francis;">
+<meta name="citation_reference" content="citation_title=ggplot2: Elegant graphics for data analysis;,citation_author=Hadley Wickham;,citation_publication_date=2016;,citation_cover_date=2016;,citation_year=2016;,citation_fulltext_html_url=https://ggplot2.tidyverse.org;,citation_isbn=978-3-319-24277-4;">
+<meta name="citation_reference" content="citation_title=Spatial Data Science: With applications in R;,citation_author=Edzer Pebesma;,citation_author=Roger Bivand;,citation_publication_date=2023;,citation_cover_date=2023;,citation_year=2023;,citation_fulltext_html_url=https://r-spatial.org/book/;,citation_doi=10.1201/9780429459016;">
+<meta name="citation_reference" content="citation_title=Simple Features for R: Standardized Support for Spatial Vector Data;,citation_author=Edzer Pebesma;,citation_publication_date=2018;,citation_cover_date=2018;,citation_year=2018;,citation_fulltext_html_url=https://doi.org/10.32614/RJ-2018-009;,citation_issue=1;,citation_doi=10.32614/RJ-2018-009;,citation_volume=10;,citation_journal_title=The R Journal;">
+<meta name="citation_reference" content="citation_title=Rnaturalearth: World map data from natural earth;,citation_author=Philippe Massicotte;,citation_author=Andy South;,citation_publication_date=2026;,citation_cover_date=2026;,citation_year=2026;,citation_fulltext_html_url=https://CRAN.R-project.org/package=rnaturalearth;,citation_doi=10.32614/CRAN.package.rnaturalearth;">
+<meta name="citation_reference" content="citation_title=R: A language and environment for statistical computing;,citation_author=R Core Team;,citation_publication_date=2026;,citation_cover_date=2026;,citation_year=2026;,citation_fulltext_html_url=https://www.R-project.org/;,citation_doi=10.32614/R.manuals;">
 </head>
 
 <body class="nav-sidebar floating quarto-light">
@@ -371,6 +397,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
       </ul>
   </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -409,7 +441,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><code>ggplot</code> is one of the foundational libraries for making maps in R. Below I detail the process of using <code>ggplot</code> to make maps when your data are in <em>shapefile</em> (<a href="shapefiles.html" class="quarto-xref"><span>Chapter 8</span></a>) format.</p>
+<p><code>ggplot</code> <span class="citation" data-cites="ggplot">(<a href="references.html#ref-ggplot" role="doc-biblioref">Wickham, 2016</a>)</span> is one of the foundational libraries for making maps in R. Below I detail the process of using <code>ggplot</code> to make maps when your data are in <em>shapefile</em> (<a href="shapefiles.html" class="quarto-xref"><span>Chapter 8</span></a>) format.</p>
 <section id="call-the-libraries" class="level2" data-number="14.1">
 <h2 data-number="14.1" class="anchored" data-anchor-id="call-the-libraries"><span class="header-section-number">14.1</span> Call the libraries</h2>
 <div class="cell">
@@ -524,6 +556,11 @@ all geometries</code></pre>
 </div>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-ggplot" class="csl-entry" role="listitem">
+Wickham, H. (2016). <em>ggplot2: Elegant graphics for data analysis</em>. Springer-Verlag New York. <a href="https://ggplot2.tidyverse.org">https://ggplot2.tidyverse.org</a>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

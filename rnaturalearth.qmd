@@ -1,6 +1,6 @@
 # Using Data From `rnaturalearth` {#sec-rnaturalearth}
 
-`rnaturalearth` is a source library for data various types of global mapping data.
+`rnaturalearth` [@rnaturalearth] is a library to access various types of global mapping data.
 
 ## Call Libraries
 

@@ -50,7 +50,12 @@ book:
       chapters:
         - leaflet.qmd
         - plotly.qmd
- 
+    - references.qmd
+
+bibliography: mapping.bib
+
+csl: apa.csl
+
 google-scholar: true
 
 format:

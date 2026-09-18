@@ -23,7 +23,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -85,6 +105,12 @@ ul.task-list li input[type="checkbox"] {
 <meta name="citation_title" content="[[7]{.chapter-number}&nbsp; [Simple Features (`sf`)]{.chapter-title}]{#sec-sf .quarto-section-identifier}">
 <meta name="citation_fulltext_html_url" content="https://agrogan1.github.io/mapping/sf.html">
 <meta name="citation_language" content="en">
+<meta name="citation_reference" content="citation_title=The equal earth map projection;,citation_author=Bojan Šavrič;,citation_author=Tom Patterson;,citation_author=Bernhard Jenny;,citation_publication_date=2019-03;,citation_cover_date=2019-03;,citation_year=2019;,citation_fulltext_html_url=https://doi.org/10.1080/13658816.2018.1504949;,citation_doi=10.1080/13658816.2018.1504949;,citation_issn=1365-8816;,citation_volume=33;,citation_journal_title=International Journal of Geographical Information Science;,citation_publisher=Taylor &amp;amp;amp; Francis;">
+<meta name="citation_reference" content="citation_title=ggplot2: Elegant graphics for data analysis;,citation_author=Hadley Wickham;,citation_publication_date=2016;,citation_cover_date=2016;,citation_year=2016;,citation_fulltext_html_url=https://ggplot2.tidyverse.org;,citation_isbn=978-3-319-24277-4;">
+<meta name="citation_reference" content="citation_title=Spatial Data Science: With applications in R;,citation_author=Edzer Pebesma;,citation_author=Roger Bivand;,citation_publication_date=2023;,citation_cover_date=2023;,citation_year=2023;,citation_fulltext_html_url=https://r-spatial.org/book/;,citation_doi=10.1201/9780429459016;">
+<meta name="citation_reference" content="citation_title=Simple Features for R: Standardized Support for Spatial Vector Data;,citation_author=Edzer Pebesma;,citation_publication_date=2018;,citation_cover_date=2018;,citation_year=2018;,citation_fulltext_html_url=https://doi.org/10.32614/RJ-2018-009;,citation_issue=1;,citation_doi=10.32614/RJ-2018-009;,citation_volume=10;,citation_journal_title=The R Journal;">
+<meta name="citation_reference" content="citation_title=Rnaturalearth: World map data from natural earth;,citation_author=Philippe Massicotte;,citation_author=Andy South;,citation_publication_date=2026;,citation_cover_date=2026;,citation_year=2026;,citation_fulltext_html_url=https://CRAN.R-project.org/package=rnaturalearth;,citation_doi=10.32614/CRAN.package.rnaturalearth;">
+<meta name="citation_reference" content="citation_title=R: A language and environment for statistical computing;,citation_author=R Core Team;,citation_publication_date=2026;,citation_cover_date=2026;,citation_year=2026;,citation_fulltext_html_url=https://www.R-project.org/;,citation_doi=10.32614/R.manuals;">
 </head>
 
 <body class="nav-sidebar floating quarto-light">
@@ -327,6 +353,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -357,12 +389,20 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>R’s new preferred way of handling spatial data seems to be <em>simple features</em> (<code>sf</code>).</p>
+<p>R’s new preferred way of handling spatial data seems to be <em>simple features</em> (<code>sf</code>) <span class="citation" data-cites="sf2018 sf2023">(<a href="references.html#ref-sf2018" role="doc-biblioref">Pebesma, 2018</a>; <a href="references.html#ref-sf2023" role="doc-biblioref">Pebesma &amp; Bivand, 2023</a>)</span>.</p>
 <p>Use <code>library(sf)</code> to read, write and manipulate <em>simple features</em>.</p>
 <p>Other forms of data such as <em>shapefiles</em> (<a href="shapefiles.html" class="quarto-xref"><span>Chapter 8</span></a>) often need to be read as simple features.</p>
 <p>Mapping routines such as <code>ggplot</code> (<a href="ggplot-map.html" class="quarto-xref"><span>Chapter 14</span></a>) will also often want data to be in the form of <em>simple features</em>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-sf2018" class="csl-entry" role="listitem">
+Pebesma, E. (2018). <span class="nocase">Simple Features for R: Standardized Support for Spatial Vector Data</span>. <em><span>The R Journal</span></em>, <em>10</em>(1), 439–446. <a href="https://doi.org/10.32614/RJ-2018-009">https://doi.org/10.32614/RJ-2018-009</a>
+</div>
+<div id="ref-sf2023" class="csl-entry" role="listitem">
+Pebesma, E., &amp; Bivand, R. (2023). <em><span class="nocase">Spatial Data Science: With applications in R</span></em>. <span>Chapman and Hall/CRC</span>. <a href="https://doi.org/10.1201/9780429459016">https://doi.org/10.1201/9780429459016</a>
+</div>
+</div>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

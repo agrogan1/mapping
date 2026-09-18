@@ -1,6 +1,6 @@
 # Simple Features (`sf`) {#sec-sf}
 
-R's new preferred way of handling spatial data seems to be *simple features* (`sf`).
+R's new preferred way of handling spatial data seems to be *simple features* (`sf`) [@sf2018; @sf2023].
 
 Use `library(sf)` to read, write and manipulate *simple features*.
 
