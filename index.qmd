@@ -16,6 +16,7 @@ library(plotly) # interactive graphics
 
 ```
 
+::: {.content-visible when-format="html"}
 ```{r}
 #| label: fig-world
 #| fig-cap: "Countries of the World"
@@ -42,6 +43,7 @@ leaflet() %>%
                                                   bringToFront = TRUE)) 
 
 ```
+:::
 
 Mapping and GIS have become an increasingly important part of social research, advocacy, and program and policy development. This website contains materials for an *in development* course on *Mapping and GIS*.
 
