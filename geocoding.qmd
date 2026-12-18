@@ -90,7 +90,9 @@ NB that for whatever reason--perhaps because there is no address information--th
 A geocoder may also be unable to geocode some of your data. Low success rates are not uncommon, and you may have to work hard to ensure that the majority, or all, of your data are geocoded.
 :::
 
-> Geocoded data can then be mapped using procedures outlined in @sec-location-data.
+::: {.callout-tip}
+Geocoded data can then be mapped using procedures outlined in @sec-location-data.
+:::
 
 
 

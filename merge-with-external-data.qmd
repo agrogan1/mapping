@@ -103,7 +103,9 @@ newdata <- left_join(mapdata, # map data
 
 Once I have the merged data, it is easy to map it with `ggplot` and `geom_sf`. Note that I need to specify an `aes`thetic for `geom_sf`. Here `GDP` is the *fill* color for countries on the map.
 
-> Data could also be mapped with another package like `leaflet` (@sec-leaflet).
+::: {.callout-tip}
+ Data could also be mapped with another package like `leaflet` (@sec-leaflet).
+:::
 
 ```{r}
 #| code-fold: true
