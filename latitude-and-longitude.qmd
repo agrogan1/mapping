@@ -18,7 +18,13 @@ Latitude and longitude are coordinates for locating objects on earth.
 #| message: false
 #| code-fold: true
 
-library(plotly)
+library(rnaturalearth) # natural earth data
+
+library(ggplot2) # beautiful maps
+
+library(dplyr) # data wrangling
+
+library(sf) # simple (spatial) features
 
 ```
 
@@ -66,23 +72,15 @@ mydata # replay
 ```{r}
 #| code-fold: true
 
-g <- list(lonaxis = list(showgrid = T, # geographic parameters
-                         gridcolor = "lightblue"), 
-          lataxis = list(showgrid = T, 
-                         gridcolor = "lightblue"),
-          showland = TRUE,
-          landcolor = toRGB("lightgrey"))
+mapdata <- ne_countries(scale = "medium", # medium scale
+                        returnclass = "sf") # as sf object
 
-mymap <- plot_geo(mydata) %>%
-  add_markers(x = ~longitude,
-              y = ~latitude,
-              color = ~label,
-              colors = "Spectral",
-              marker = list(size = 15)) %>%
-  layout(title = "Randomly Generated Coordinates",
-         geo = g)
-
-mymap # replay
+ggplot(mapdata) + # the data I am mapping
+  geom_sf() + # the geometry I am using
+  geom_point(data = mydata,
+             color = "red",
+             aes(x = longitude,
+                 y = latitude))
 
 ```
 
