@@ -85,6 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-f559856c23b148057b831e2df66a0326.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -112,24 +115,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
-<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
-<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<script src="site_libs/plotly-binding-4.12.0/plotly.js"></script>
-<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
-<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
-<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
-<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
-<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
-<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
 
 
 <link rel="stylesheet" href="mapping.css">
 <meta property="og:title" content="4&nbsp; Latitude and Longitude – Mapping">
 <meta property="og:description" content="">
+<meta property="og:image" content="https://agrogan1.github.io/mapping/latitude-and-longitude_files/figure-html/unnamed-chunk-3-1.png">
 <meta property="og:site_name" content="Mapping">
+<meta property="og:image:height" content="960">
+<meta property="og:image:width" content="1344">
 <meta name="twitter:title" content="4&nbsp; Latitude and Longitude – Mapping">
 <meta name="twitter:description" content="">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://agrogan1.github.io/mapping/latitude-and-longitude_files/figure-html/unnamed-chunk-3-1.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="citation_title" content="Latitude and Longitude">
 <meta name="citation_fulltext_html_url" content="https://agrogan1.github.io/mapping/latitude-and-longitude.html">
 <meta name="citation_language" content="en">
@@ -424,7 +422,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rnaturalearth) <span class="co"># natural earth data</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2) <span class="co"># beautiful maps</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr) <span class="co"># data wrangling</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf) <span class="co"># simple (spatial) features</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -485,27 +489,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">lonaxis =</span> <span class="fu">list</span>(<span class="at">showgrid =</span> T, <span class="co"># geographic parameters</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                         <span class="at">gridcolor =</span> <span class="st">"lightblue"</span>), </span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>          <span class="at">lataxis =</span> <span class="fu">list</span>(<span class="at">showgrid =</span> T, </span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                         <span class="at">gridcolor =</span> <span class="st">"lightblue"</span>),</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>          <span class="at">showland =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">landcolor =</span> <span class="fu">toRGB</span>(<span class="st">"lightgrey"</span>))</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>mymap <span class="ot">&lt;-</span> <span class="fu">plot_geo</span>(mydata) <span class="sc">%&gt;%</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_markers</span>(<span class="at">x =</span> <span class="sc">~</span>longitude,</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>              <span class="at">y =</span> <span class="sc">~</span>latitude,</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>              <span class="at">color =</span> <span class="sc">~</span>label,</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>              <span class="at">colors =</span> <span class="st">"Spectral"</span>,</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>              <span class="at">marker =</span> <span class="fu">list</span>(<span class="at">size =</span> <span class="dv">15</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layout</span>(<span class="at">title =</span> <span class="st">"Randomly Generated Coordinates"</span>,</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>         <span class="at">geo =</span> g)</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>mymap <span class="co"># replay</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>mapdata <span class="ot">&lt;-</span> <span class="fu">ne_countries</span>(<span class="at">scale =</span> <span class="st">"medium"</span>, <span class="co"># medium scale</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                        <span class="at">returnclass =</span> <span class="st">"sf"</span>) <span class="co"># as sf object</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mapdata) <span class="sc">+</span> <span class="co"># the data I am mapping</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>() <span class="sc">+</span> <span class="co"># the geometry I am using</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> mydata,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>             <span class="at">color =</span> <span class="st">"red"</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>             <span class="fu">aes</span>(<span class="at">x =</span> longitude,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>                 <span class="at">y =</span> latitude))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-e9d07d1c039e47956406" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-e9d07d1c039e47956406">{"x":{"visdat":{"283910da642c":["function () ","plotlyVisDat"]},"cur_data":"283910da642c","attrs":{"283910da642c":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"markers","color":{},"colors":"Spectral","marker":{"size":15},"inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"mapType":"geo","title":"Randomly Generated Coordinates","geo":{"domain":{"x":[0,1],"y":[0,1]},"lonaxis":{"showgrid":true,"gridcolor":"lightblue"},"lataxis":{"showgrid":true,"gridcolor":"lightblue"},"showland":true,"landcolor":"rgba(211,211,211,1)"},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"type":"scattergeo","mode":"markers","marker":{"color":"rgba(158,1,66,1)","size":15,"line":{"color":"rgba(158,1,66,1)"}},"name":"A","textfont":{"color":"rgba(158,1,66,1)"},"line":{"color":"rgba(158,1,66,1)"},"geo":"geo","lat":[0],"lon":[0],"frame":null},{"type":"scattergeo","mode":"markers","marker":{"color":"rgba(213,62,79,1)","size":15,"line":{"color":"rgba(213,62,79,1)"}},"name":"B","textfont":{"color":"rgba(213,62,79,1)"},"line":{"color":"rgba(213,62,79,1)"},"geo":"geo","lat":[42],"lon":[-83.5],"frame":null},{"type":"scattergeo","mode":"markers","marker":{"color":"rgba(244,109,67,1)","size":15,"line":{"color":"rgba(244,109,67,1)"}},"name":"C","textfont":{"color":"rgba(244,109,67,1)"},"line":{"color":"rgba(244,109,67,1)"},"geo":"geo","lat":[7.023356594145298],"lon":[73.494440848007798],"frame":null},{"type":"scattergeo","mode":"markers","marker":{"color":"rgba(253,174,97,1)","size":15,"line":{"color":"rgba(253,174,97,1)"}},"name":"D","textfont":{"color":"rgba(253,174,97,1)"},"line":{"color":"rgba(253,174,97,1)"},"geo":"geo","lat":[-38.775630514137447],"lon":[159.53316623345017],"frame":null},{"type":"scattergeo","mode":"markers","marker":{"color":"rgba(254,224,139,1)","size":15,"line":{"color":"rgba(254,224,139,1)"}},"name":"E","textfont":{"color":"rgba(254,224,139,1)"},"line":{"color":"rgba(254,224,139,1)"},"geo":"geo","lat":[-80.547165158204734],"lon":[-129.12572354078293],"frame":null},{"type":"scattergeo","mode":"markers","marker":{"color":"rgba(230,245,152,1)","size":15,"line":{"color":"rgba(230,245,152,1)"}},"name":"F","textfont":{"color":"rgba(230,245,152,1)"},"line":{"color":"rgba(230,245,152,1)"},"geo":"geo","lat":[-17.472905041649938],"lon":[25.955474283546209],"frame":null},{"type":"scattergeo","mode":"markers","marker":{"color":"rgba(171,221,164,1)","size":15,"line":{"color":"rgba(171,221,164,1)"}},"name":"G","textfont":{"color":"rgba(171,221,164,1)"},"line":{"color":"rgba(171,221,164,1)"},"geo":"geo","lat":[-69.826705721206963],"lon":[-54.363720333203673],"frame":null},{"type":"scattergeo","mode":"markers","marker":{"color":"rgba(102,194,165,1)","size":15,"line":{"color":"rgba(102,194,165,1)"}},"name":"H","textfont":{"color":"rgba(102,194,165,1)"},"line":{"color":"rgba(102,194,165,1)"},"geo":"geo","lat":[10.498416326008737],"lon":[14.206226840615273],"frame":null},{"type":"scattergeo","mode":"markers","marker":{"color":"rgba(50,136,189,1)","size":15,"line":{"color":"rgba(50,136,189,1)"}},"name":"I","textfont":{"color":"rgba(50,136,189,1)"},"line":{"color":"rgba(50,136,189,1)"},"geo":"geo","lat":[-72.440487141720951],"lon":[-27.650358472019434],"frame":null},{"type":"scattergeo","mode":"markers","marker":{"color":"rgba(94,79,162,1)","size":15,"line":{"color":"rgba(94,79,162,1)"}},"name":"J","textfont":{"color":"rgba(94,79,162,1)"},"line":{"color":"rgba(94,79,162,1)"},"geo":"geo","lat":[-46.753423819318414],"lon":[130.8357186242938],"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div>
+<figure class="figure">
+<p><a href="latitude-and-longitude_files/figure-html/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="latitude-and-longitude_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></a></p>
+</figure>
+</div>
 </div>
 </div>
 
@@ -1002,8 +1001,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/agrogan1/mapping/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/agrogan1/mapping/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+</body></html>
