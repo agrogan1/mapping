@@ -33,7 +33,7 @@ g <- list(showland = TRUE,
 ## Make a Map
 
 ::: {.content-visible when-format="pdf"}
-These maps only appears in HTML versions of this document.
+These maps only appear in HTML versions of this document.
 :::
 
 ::: {.content-visible when-format="html"}

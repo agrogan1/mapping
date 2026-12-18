@@ -1,0 +1,21 @@
+{
+  "hash": "b544e2cf35ca125e1f838cac3cda0f50",
+  "result": {
+    "engine": "knitr",
+    "markdown": "# Latitude and Longitude {#sec-latitude-longitude}\n\n## Introduction\n\nLatitude and longitude are coordinates for locating objects on earth.\n\n* Latitude represents distance from the *equator*. \n    + 0 latitude is at the equator. \n    + +90 latitude, or 90N, is at the North Pole. \n    + -90 latitude, or 90S, is at the South Pole.\n* Longitude represents distance from the *prime meridian*. \n    + 0 longitude is at the prime meridian. \n    + +180 and -180, or 180E and 180W, meet at the other side of the world.\n\n## Call the Libraries\n\n\n::: {.cell}\n\n```{.r .cell-code  code-fold=\"true\"}\nlibrary(rnaturalearth) # natural earth data\n\nlibrary(ggplot2) # beautiful maps\n\nlibrary(dplyr) # data wrangling\n\nlibrary(sf) # simple (spatial) features\n```\n:::\n\n\n## Generate Some Random Coordinates\n\n\n::: {.cell}\n\n```{.r .cell-code  code-fold=\"true\"}\nset.seed(3846) # random seed\n\nN <- 10 # number of points\n\n# latitude from -90 to +90\n\nlatitude <- runif(N, min = -90, max = 90) \n\n# longitude from + -180 to + 180\n\nlongitude <- runif(N, min = -180, max = 180) \n\n# 1st point reset to 0, 0\n\nlatitude[1] <- 0 # equator\n\nlongitude[1] <- 0 # prime meridian\n\nlatitude[2] <- 42 # Ann Arbor-ish\n\nlongitude[2] <- -83.5 # Ann Arbor-ish\n\n# label\n\nlabel <- LETTERS[1:N] # label with letters of alphabet\n\n# dataframe\n\nmydata <- data.frame(latitude, longitude, label)\n\nmydata # replay\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\n     latitude  longitude label\n1    0.000000    0.00000     A\n2   42.000000  -83.50000     B\n3    7.023357   73.49444     C\n4  -38.775631  159.53317     D\n5  -80.547165 -129.12572     E\n6  -17.472905   25.95547     F\n7  -69.826706  -54.36372     G\n8   10.498416   14.20623     H\n9  -72.440487  -27.65036     I\n10 -46.753424  130.83572     J\n```\n\n\n:::\n:::\n\n\n## Map The Coordinates\n\n\n::: {.cell}\n\n```{.r .cell-code  code-fold=\"true\"}\nmapdata <- ne_countries(scale = \"medium\", # medium scale\n                        returnclass = \"sf\") # as sf object\n\nggplot(mapdata) + # the data I am mapping\n  geom_sf() + # the geometry I am using\n  geom_point(data = mydata,\n             color = \"red\",\n             aes(x = longitude,\n                 y = latitude))\n```\n\n::: {.cell-output-display}\n![](latitude-and-longitude_files/figure-pdf/unnamed-chunk-3-1.pdf){fig-pos='H'}\n:::\n:::\n\n\n",
+    "supporting": [
+      "latitude-and-longitude_files/figure-pdf"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {
+      "knitr": [
+        "{\"type\":\"list\",\"attributes\":{},\"value\":[]}"
+      ]
+    },
+    "preserve": null,
+    "postProcess": false
+  }
+}

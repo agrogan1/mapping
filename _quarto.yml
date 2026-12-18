@@ -9,6 +9,7 @@ book:
     - name: "Andrew Grogan-Kaylor"
       url: https://agrogan1.github.io/
   date: "today"
+  downloads: [pdf]
   twitter-card: true
   open-graph: true
   favicon: logo-compass.png

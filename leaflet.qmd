@@ -132,7 +132,9 @@ leaflet(clients) %>%
               fillOpacity = 0.0)
 
 ```
-::: {.content-visible when-format="html"}
+::: 
+
+
 
 
 
