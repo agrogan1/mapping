@@ -98,6 +98,11 @@ pal <- colorFactor(c("red", "blue", "orange", "green"),
 
 ### Map
 
+::: {.content-visible when-format="pdf"}
+This map only appears in HTML versions of this document.
+:::
+
+::: {.content-visible when-format="html"}
 ```{r}
 #| code-fold: true
 #| code-summary: "Show the code"
@@ -127,6 +132,7 @@ leaflet(clients) %>%
               fillOpacity = 0.0)
 
 ```
+::: {.content-visible when-format="html"}
 
 
 

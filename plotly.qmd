@@ -32,6 +32,11 @@ g <- list(showland = TRUE,
 
 ## Make a Map
 
+::: {.content-visible when-format="pdf"}
+These maps only appears in HTML versions of this document.
+:::
+
+::: {.content-visible when-format="html"}
 ```{r}
 #| code-fold: true
 #| code-summary: "Show the code"
@@ -59,4 +64,7 @@ plot_ly(type = "scattermapbox") %>%
 
 
 ```
+:::
+
+
 

@@ -92,7 +92,7 @@
     "href": "latitude-and-longitude.html#call-the-libraries",
     "title": "4  Latitude and Longitude",
     "section": "4.2 Call the Libraries",
-    "text": "4.2 Call the Libraries\n\n\nShow the code\nlibrary(plotly)",
+    "text": "4.2 Call the Libraries\n\n\nShow the code\nlibrary(rnaturalearth) # natural earth data\n\nlibrary(ggplot2) # beautiful maps\n\nlibrary(dplyr) # data wrangling\n\nlibrary(sf) # simple (spatial) features",
     "crumbs": [
       "Geographical and GIS Concepts",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Latitude and Longitude</span>"
@@ -114,7 +114,7 @@
     "href": "latitude-and-longitude.html#map-the-coordinates",
     "title": "4  Latitude and Longitude",
     "section": "4.4 Map The Coordinates",
-    "text": "4.4 Map The Coordinates\n\n\nShow the code\ng &lt;- list(lonaxis = list(showgrid = T, # geographic parameters\n                         gridcolor = \"lightblue\"), \n          lataxis = list(showgrid = T, \n                         gridcolor = \"lightblue\"),\n          showland = TRUE,\n          landcolor = toRGB(\"lightgrey\"))\n\nmymap &lt;- plot_geo(mydata) %&gt;%\n  add_markers(x = ~longitude,\n              y = ~latitude,\n              color = ~label,\n              colors = \"Spectral\",\n              marker = list(size = 15)) %&gt;%\n  layout(title = \"Randomly Generated Coordinates\",\n         geo = g)\n\nmymap # replay",
+    "text": "4.4 Map The Coordinates\n\n\nShow the code\nmapdata &lt;- ne_countries(scale = \"medium\", # medium scale\n                        returnclass = \"sf\") # as sf object\n\nggplot(mapdata) + # the data I am mapping\n  geom_sf() + # the geometry I am using\n  geom_point(data = mydata,\n             color = \"red\",\n             aes(x = longitude,\n                 y = latitude))",
     "crumbs": [
       "Geographical and GIS Concepts",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Latitude and Longitude</span>"
@@ -554,7 +554,7 @@
     "href": "merge-with-external-data.html#make-a-map-with-the-data",
     "title": "15  Merge Shapefiles With External Data",
     "section": "15.7 Make a Map With The Data",
-    "text": "15.7 Make a Map With The Data\nOnce I have the merged data, it is easy to map it with ggplot and geom_sf. Note that I need to specify an aesthetic for geom_sf. Here GDP is the fill color for countries on the map.\n\nData could also be mapped with another package like leaflet (Chapter 19).\n\n\n\nShow the code\nggplot(newdata) +\n  geom_sf(aes(fill = GDP)) + # adding a fill aesthetic\n  scale_fill_viridis_c(na.value = \"grey97\", # value for NA\n                       option = \"viridis\") + # viridis colors\n  labs(title = \"Demonstration Map With Merged Data\") +\n  theme_minimal() # better theme",
+    "text": "15.7 Make a Map With The Data\nOnce I have the merged data, it is easy to map it with ggplot and geom_sf. Note that I need to specify an aesthetic for geom_sf. Here GDP is the fill color for countries on the map.\n\n\n\n\n\n\nTip\n\n\n\nData could also be mapped with another package like leaflet (Chapter 19).\n\n\n\n\nShow the code\nggplot(newdata) +\n  geom_sf(aes(fill = GDP)) + # adding a fill aesthetic\n  scale_fill_viridis_c(na.value = \"grey97\", # value for NA\n                       option = \"viridis\") + # viridis colors\n  labs(title = \"Demonstration Map With Merged Data\") +\n  theme_minimal() # better theme",
     "crumbs": [
       "Mapping With `ggplot`",
       "<span class='chapter-number'>15</span>  <span class='chapter-title'>Merge Shapefiles With External Data</span>"
@@ -664,7 +664,7 @@
     "href": "geocoding.html#geocode",
     "title": "17  Geocoding",
     "section": "17.4 Geocode",
-    "text": "17.4 Geocode\n\n\n\n\n\n\nCaution\n\n\n\nArcGIS geocoding has LOW success rate with this data. You will want to find a process with HIGH success rate.\n\n\n\n\n\n\n\n\nTip\n\n\n\nYou could also try batchgeo -&gt; KML -&gt; Latitude/Longitude\n\n\n\n\nShow the code\ngeocoded_data &lt;- simulated_address_data %&gt;% \n  tidygeocoder::geocode(address, \n                        method = 'arcgis', \n                        lat = latitude, \n                        long = longitude)\n\n\nPassing 3 addresses to the ArcGIS single address geocoder\n\n\nQuery completed in: 1.3 seconds\n\n\nShow the code\nDT::datatable(geocoded_data,\n              extensions = 'Buttons', \n              options = list(\n                dom = 'Bfrtip',\n                buttons = c('copy', \n                            'csv', \n                            'print'))) # nice table\n\n\n\n\n\n\n\n\n\n\n\n\nImportantGeocoding Can Make Errors!\n\n\n\nNB that for whatever reason–perhaps because there is no address information–the geocoder has made a mistake: Agency Z has been placed in the Southern Hemisphere. Geocoding can be an error prone process and requires careful inspection of your tabular and mapped data.\nA geocoder may also be unable to geocode some of your data. Low success rates are not uncommon, and you may have to work hard to ensure that the majority, or all, of your data are geocoded.\n\n\n\nGeocoded data can then be mapped using procedures outlined in Chapter 16.",
+    "text": "17.4 Geocode\n\n\n\n\n\n\nCaution\n\n\n\nArcGIS geocoding has LOW success rate with this data. You will want to find a process with HIGH success rate.\n\n\n\n\n\n\n\n\nTip\n\n\n\nYou could also try batchgeo -&gt; KML -&gt; Latitude/Longitude\n\n\n\n\nShow the code\ngeocoded_data &lt;- simulated_address_data %&gt;% \n  tidygeocoder::geocode(address, \n                        method = 'arcgis', \n                        lat = latitude, \n                        long = longitude)\n\n\nPassing 3 addresses to the ArcGIS single address geocoder\n\n\nQuery completed in: 0.4 seconds\n\n\nShow the code\nDT::datatable(geocoded_data,\n              extensions = 'Buttons', \n              options = list(\n                dom = 'Bfrtip',\n                buttons = c('copy', \n                            'csv', \n                            'print'))) # nice table\n\n\n\n\n\n\n\n\n\n\n\n\nImportantGeocoding Can Make Errors!\n\n\n\nNB that for whatever reason–perhaps because there is no address information–the geocoder has made a mistake: Agency Z has been placed in the Southern Hemisphere. Geocoding can be an error prone process and requires careful inspection of your tabular and mapped data.\nA geocoder may also be unable to geocode some of your data. Low success rates are not uncommon, and you may have to work hard to ensure that the majority, or all, of your data are geocoded.\n\n\n\n\n\n\n\n\nTip\n\n\n\nGeocoded data can then be mapped using procedures outlined in Chapter 16.",
     "crumbs": [
       "More Advanced GIS Concepts",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Geocoding</span>"
